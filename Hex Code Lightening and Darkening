@@ -1,0 +1,67 @@
+Programmatic Hex Color Manipulation in Excel
+The following formulas allow you to programmatically blend a starting hexadecimal color code with pure white (lightening) or pure black (darkening) using standard Excel functions. These solutions blend the colors by a specified percentage using RGB interpolation, ensuring the resulting color code is always a valid 6-digit hex string.
+Requirements for Use
+Original Hex Code: The starting hex code must be located in cell A1. It must include the leading hash symbol (e.g., #003366).
+Percentage Value: The percentage by which to lighten or darken the color must be located in cell B1. This cell can be formatted as a percentage (e.g., 15%) or as a decimal (e.g., 0.15).
+Excel Version: These functions (HEX2DEC, DEC2HEX, MID, ROUND, CONCATENATE) are available in modern versions of Microsoft Excel and Excel for the Web.
+
+1. The Lightening (Add White) Formula
+
+This formula blends the original color with RGB(255, 255, 255) to lighten it by the B1 percentage.
+excel
+=
+"#" & 
+/* Calculate New RED component */
+DEC2HEX(
+    ROUND(
+        HEX2DEC(MID(A1, 2, 2)) /* 1. Convert Original Red Hex to Decimal */
+        + (255 - HEX2DEC(MID(A1, 2, 2))) * B1, /* 2. Blend towards 255 (White) by B1 % */
+    0), 
+2) & /* 3. Convert back to 2-char Hex string */
+
+/* Calculate New GREEN component */
+DEC2HEX(
+    ROUND(
+        HEX2DEC(MID(A1, 4, 2)) /* 1. Convert Original Green Hex to Decimal */
+        + (255 - HEX2DEC(MID(A1, 4, 2))) * B1, /* 2. Blend towards 255 (White) by B1 % */
+    0), 
+2) & /* 3. Convert back to 2-char Hex string */
+
+/* Calculate New BLUE component */
+DEC2HEX(
+    ROUND(
+        HEX2DEC(MID(A1, 6, 2)) /* 1. Convert Original Blue Hex to Decimal */
+        + (255 - HEX2DEC(MID(A1, 6, 2))) * B1, /* 2. Blend towards 255 (White) by B1 % */
+    0), 
+2) /* 3. Convert back to 2-char Hex string */
+
+
+2. The Darkening (Add Black) Formula
+
+This formula blends the original color with RGB(0, 0, 0) to darken it by the B1 percentage.
+excel
+=
+"#" & 
+/* Calculate New RED component */
+DEC2HEX(
+    ROUND(
+        HEX2DEC(MID(A1, 2, 2)) /* 1. Convert Original Red Hex to Decimal */
+        * (1 - B1), /* 2. Blend towards 0 (Black) by (1-B1) % */
+    0), 
+2) & /* 3. Convert back to 2-char Hex string */
+
+/* Calculate New GREEN component */
+DEC2HEX(
+    ROUND(
+        HEX2DEC(MID(A1, 4, 2)) /* 1. Convert Original Green Hex to Decimal */
+        * (1 - B1), /* 2. Blend towards 0 (Black) by (1-B1) % */
+    0), 
+2) & /* 3. Convert back to 2-char Hex string */
+
+/* Calculate New BLUE component */
+DEC2HEX(
+    ROUND(
+        HEX2DEC(MID(A1, 6, 2)) /* 1. Convert Original Blue Hex to Decimal */
+        * (1 - B1), /* 2. Blend towards 0 (Black) by (1-B1) % */
+    0), 
+2) /* 3. Convert back to 2-char Hex string */
